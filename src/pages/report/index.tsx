@@ -1,13 +1,13 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { View, Text, Input, Textarea, Button, ScrollView } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import Taro, { useDidShow } from '@tarojs/taro';
 import classnames from 'classnames';
 import styles from './index.module.scss';
 import ReportCard from '@/components/ReportCard';
 import Tag from '@/components/Tag';
 import { reports as mockReports, alerts, currentUser } from '@/data/mockData';
 import { getLevelLabel } from '@/utils';
-import type { Report, AlertLevel } from '@/types';
+import type { Report, AlertLevel, Alert } from '@/types';
 import { generateId } from '@/utils';
 
 const FORWARD_TARGETS = [
@@ -23,9 +23,12 @@ const FORWARD_TARGETS = [
   '舆情工作群'
 ];
 
+const STORAGE_KEY_REPORTS = 'yuqing_reports_history';
+const STORAGE_KEY_ALERT_ID = 'yuqing_pending_alert_id';
+
 const ReportPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'new' | 'history'>('new');
-  const [reports, setReports] = useState<Report[]>(mockReports);
+  const [reports, setReports] = useState<Report[]>([]);
 
   const [title, setTitle] = useState<string>('');
   const [level, setLevel] = useState<AlertLevel>('important');
@@ -38,10 +41,78 @@ const ReportPage: React.FC = () => {
   const [selectedTargets, setSelectedTargets] = useState<string[]>([]);
   const [showPreview, setShowPreview] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [currentAlertId, setCurrentAlertId] = useState<string | null>(null);
+  const [fillTip, setFillTip] = useState<string>('');
 
   useEffect(() => {
-    console.log('[Report] 页面加载，快报历史数:', reports.length);
-  }, [reports.length]);
+    loadReportsFromStorage();
+  }, []);
+
+  useDidShow(() => {
+    loadReportsFromStorage();
+    checkPendingAlertAndFill();
+  });
+
+  const loadReportsFromStorage = () => {
+    try {
+      const stored = Taro.getStorageSync(STORAGE_KEY_REPORTS);
+      if (stored && Array.isArray(stored) && stored.length > 0) {
+        setReports(stored);
+        console.log('[Report] 从本地存储加载快报:', stored.length, '条');
+      } else {
+        setReports(mockReports);
+        saveReportsToStorage(mockReports);
+        console.log('[Report] 首次加载，使用Mock快报');
+      }
+    } catch (e) {
+      console.error('[Report] 读取本地存储失败:', e);
+      setReports(mockReports);
+    }
+  };
+
+  const saveReportsToStorage = (list: Report[]) => {
+    try {
+      Taro.setStorageSync(STORAGE_KEY_REPORTS, list);
+    } catch (e) {
+      console.error('[Report] 保存本地存储失败:', e);
+    }
+  };
+
+  const checkPendingAlertAndFill = () => {
+    try {
+      const pendingAlertId = Taro.getStorageSync(STORAGE_KEY_ALERT_ID);
+      if (pendingAlertId && typeof pendingAlertId === 'string') {
+        Taro.removeStorageSync(STORAGE_KEY_ALERT_ID);
+        const alert = alerts.find((a) => a.id === pendingAlertId);
+        if (alert) {
+          console.log('[Report] 检测到待填充预警:', alert.title);
+          fillFormFromAlert(alert);
+          setActiveTab('new');
+        }
+      }
+    } catch (e) {
+      console.error('[Report] 检查待填充预警失败:', e);
+    }
+  };
+
+  const fillFormFromAlert = (alert: Alert) => {
+    setCurrentAlertId(alert.id);
+    setTitle(`关于${alert.topicLabel}情况的快报`);
+    setLevel(alert.level);
+    setResponsibleUnit(alert.department);
+    setSceneVerify(
+      `经初步核实，${alert.location}${alert.locationDetail}发生${alert.topicLabel}相关事件。${alert.mainDemand.slice(0, 80)}...请责任单位立即核实并报送具体情况。`
+    );
+    setSuggestedResponse(
+      `建议${alert.department}立即组织力量处置，第一时间通过官方渠道发布权威信息回应群众关切，避免舆情进一步发酵。处置进展请于2小时内反馈。`
+    );
+    setAdditionalNotes(
+      `关联预警：${alert.title}（首发时间：${alert.firstTime}，热度：${alert.heat}）`
+    );
+    setFillTip(`已自动从「${alert.topicLabel}」预警填充快报内容`);
+    Taro.showToast({ title: '已自动填充预警信息', icon: 'success', duration: 1800 });
+    setTimeout(() => setFillTip(''), 4000);
+  };
 
   const onPullDownRefresh = () => {
     console.log('[Report] 下拉刷新');
@@ -57,16 +128,9 @@ const ReportPage: React.FC = () => {
     console.log('[Report] 创建新快报，自动填充最新预警');
     const latestAlert = alerts[0];
     if (latestAlert) {
-      setTitle(`关于${latestAlert.topicLabel}情况的快报`);
-      setLevel(latestAlert.level);
-      setResponsibleUnit(latestAlert.department);
-      setSceneVerify(
-        `经初步核实，${latestAlert.location}${latestAlert.mainDemand.slice(0, 50)}...请责任单位立即核实并报送具体情况。`
-      );
-      setSuggestedResponse(
-        `建议${latestAlert.department}立即组织力量处置，第一时间通过官方渠道发布权威信息回应群众关切，避免舆情进一步发酵。处置进展请于2小时内反馈。`
-      );
-      Taro.showToast({ title: '已自动填充预警信息', icon: 'success', duration: 1500 });
+      fillFormFromAlert(latestAlert);
+    } else {
+      Taro.showToast({ title: '暂无可关联的预警', icon: 'none' });
     }
   };
 
@@ -115,7 +179,7 @@ const ReportPage: React.FC = () => {
 
     const newReport: Report = {
       id: generateId(),
-      alertId: alerts[0]?.id,
+      alertId: currentAlertId || alerts[0]?.id,
       title: title.trim(),
       level,
       createTime: timeStr,
@@ -130,7 +194,9 @@ const ReportPage: React.FC = () => {
       forwardTargets: type === 'forward' ? [...selectedTargets] : []
     };
 
-    setReports((prev) => [newReport, ...prev]);
+    const newList = [newReport, ...reports];
+    setReports(newList);
+    saveReportsToStorage(newList);
 
     const tips = {
       save: '已保存为草稿',
@@ -166,6 +232,8 @@ const ReportPage: React.FC = () => {
     setAdditionalNotes('');
     setSelectedTargets([]);
     setShowPreview(false);
+    setCurrentAlertId(null);
+    setFillTip('');
   };
 
   const stats = useMemo(
@@ -216,6 +284,24 @@ const ReportPage: React.FC = () => {
               <Text>从最新预警自动生成</Text>
             </View>
           </View>
+
+          {fillTip && (
+            <View style={{
+              margin: '0 32rpx 24rpx',
+              padding: '20rpx 24rpx',
+              background: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
+              border: '1rpx solid #bfdbfe',
+              borderRadius: '16rpx',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12rpx'
+            }}>
+              <Text style={{ fontSize: '28rpx' }}>✅</Text>
+              <Text style={{ fontSize: '26rpx', color: '#1e40af', fontWeight: 500, lineHeight: 1.5 }}>
+                {fillTip}
+              </Text>
+            </View>
+          )}
 
           <View className={styles.formArea}>
             <View className={styles.formCard}>
@@ -432,6 +518,9 @@ const ReportPage: React.FC = () => {
         <View className={styles.bottomBar}>
           <Button className={styles.ghostBtn} onClick={resetForm}>
             <Text>清空</Text>
+          </Button>
+          <Button className={styles.ghostBtn} onClick={() => handleSubmit('save')}>
+            <Text>💾 存草稿</Text>
           </Button>
           <Button className={styles.previewBtn} onClick={handlePreview}>
             <Text>👁️ 预览</Text>

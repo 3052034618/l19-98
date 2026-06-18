@@ -3,9 +3,12 @@ import { View, Text, Button } from '@tarojs/components';
 import Taro, { useRouter } from '@tarojs/taro';
 import styles from './index.module.scss';
 import Tag from '@/components/Tag';
-import { alerts, reports } from '@/data/mockData';
+import { alerts } from '@/data/mockData';
 import { getLevelLabel, getLevelColor, formatHeat, getSourceLabel, getSourceColor } from '@/utils';
 import type { Alert } from '@/types';
+
+const STORAGE_KEY_ALERT_ID = 'yuqing_pending_alert_id';
+const STORAGE_KEY_REPORTS = 'yuqing_reports_history';
 
 const AlertDetailPage: React.FC = () => {
   const router = useRouter();
@@ -25,7 +28,13 @@ const AlertDetailPage: React.FC = () => {
 
   const hasExistingReport = useMemo(() => {
     if (!alert) return null;
-    return reports.find((r) => r.alertId === alert.id);
+    try {
+      const storedReports = Taro.getStorageSync(STORAGE_KEY_REPORTS);
+      const reportList = Array.isArray(storedReports) && storedReports.length > 0 ? storedReports : [];
+      return reportList.find((r: any) => r.alertId === alert.id);
+    } catch (e) {
+      return null;
+    }
   }, [alert]);
 
   const handleGenerateReport = () => {
@@ -41,6 +50,12 @@ const AlertDetailPage: React.FC = () => {
       cancelText: '取消',
       success: (res) => {
         if (res.confirm) {
+          try {
+            Taro.setStorageSync(STORAGE_KEY_ALERT_ID, alert.id);
+            console.log('[AlertDetail] 已写入待填充预警ID:', alert.id);
+          } catch (e) {
+            console.error('[AlertDetail] 写入预警ID失败:', e);
+          }
           Taro.switchTab({
             url: '/pages/report/index',
             success: () => {

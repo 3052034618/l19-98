@@ -19,7 +19,7 @@ const FilterBar: React.FC<FilterBarProps> = ({
   onChange
 }) => {
   const renderOptions = (options: FilterOption[], selected: string, key: 'district' | 'department' | 'topic') => {
-    return options.slice(0, 6).map((opt) => (
+    return options.map((opt) => (
       <View
         key={opt.value}
         className={classnames(styles.optionItem, selected === opt.value && styles.active)}
