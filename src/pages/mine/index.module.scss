@@ -1,0 +1,398 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 50%, #1e3a5f 100%);
+  padding: $spacing-xl $page-padding $spacing-xl * 2;
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -100rpx;
+    right: -60rpx;
+    width: 320rpx;
+    height: 320rpx;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: -80rpx;
+    left: -40rpx;
+    width: 200rpx;
+    height: 200rpx;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 50%;
+  }
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  position: relative;
+  z-index: 1;
+}
+
+.avatar {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  border: 5rpx solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15);
+}
+
+.userText {
+  flex: 1;
+  min-width: 0;
+}
+
+.userName {
+  font-size: 44rpx;
+  font-weight: $font-weight-bold;
+  color: #fff;
+  line-height: 1.3;
+  margin-bottom: 8rpx;
+}
+
+.userTitle {
+  font-size: $font-size-md;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 6rpx;
+  @include text-ellipsis;
+}
+
+.userDept {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.65);
+  @include text-ellipsis;
+}
+
+.editIcon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  @include flex-center;
+  font-size: 26rpx;
+}
+
+.todayStats {
+  margin: -40rpx $page-padding 0;
+  background: $color-bg-card;
+  border-radius: $radius-xl;
+  padding: $spacing-lg;
+  box-shadow: $shadow-float;
+  position: relative;
+  z-index: 2;
+}
+
+.statsTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+
+  &::before {
+    content: '';
+    width: 6rpx;
+    height: 28rpx;
+    background: linear-gradient(180deg, $color-primary 0%, $color-primary-light 100%);
+    border-radius: 3rpx;
+  }
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-sm;
+}
+
+.statItem {
+  text-align: center;
+  padding: $spacing-sm 0;
+  background: linear-gradient(180deg, rgba(30, 64, 175, 0.03), rgba(30, 64, 175, 0));
+  border-radius: $radius-md;
+}
+
+.statValue {
+  font-size: 44rpx;
+  font-weight: $font-weight-bold;
+  line-height: 1.2;
+
+  &.primary {
+    color: $color-primary;
+  }
+
+  &.danger {
+    color: $color-danger;
+  }
+
+  &.warning {
+    color: $color-warning;
+  }
+
+  &.success {
+    color: $color-success;
+  }
+}
+
+.statLabel {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  margin-top: 6rpx;
+}
+
+.dutyInfoRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: $spacing-md;
+  padding-top: $spacing-md;
+  border-top: 1rpx solid $color-divider;
+}
+
+.dutyTime {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.dutyStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 20rpx;
+  background: rgba(16, 185, 129, 0.1);
+  color: $color-success;
+  border-radius: $radius-button;
+  font-size: 22rpx;
+  font-weight: 600;
+
+  &::before {
+    content: '';
+    width: 12rpx;
+    height: 12rpx;
+    border-radius: 50%;
+    background: $color-success;
+    box-shadow: 0 0 8rpx $color-success;
+  }
+}
+
+.sectionCard {
+  margin: $spacing-md $page-padding 0;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+}
+
+.cardTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.cardIcon {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(30, 64, 175, 0.1), rgba(59, 130, 246, 0.1));
+  @include flex-center;
+  font-size: 22rpx;
+}
+
+.moreLink {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.dutyList {
+  .dutyItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $spacing-md 0;
+    border-bottom: 1rpx solid $color-divider;
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    &:first-child {
+      padding-top: 0;
+    }
+  }
+}
+
+.dutyItemLeft {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.dutyDate {
+  width: 96rpx;
+  text-align: center;
+  padding: $spacing-xs 0;
+  background: linear-gradient(135deg, rgba(30, 64, 175, 0.08), rgba(59, 130, 246, 0.05));
+  border-radius: $radius-sm;
+
+  .day {
+    font-size: 32rpx;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    line-height: 1;
+    display: block;
+  }
+
+  .month {
+    font-size: 18rpx;
+    color: $color-text-tertiary;
+    margin-top: 4rpx;
+    display: block;
+  }
+}
+
+.dutyMeta {
+  .shift {
+    font-size: $font-size-md;
+    color: $color-text-primary;
+    font-weight: $font-weight-medium;
+    margin-bottom: 4rpx;
+  }
+
+  .summary {
+    font-size: 22rpx;
+    color: $color-text-tertiary;
+  }
+}
+
+.dutyStatsMini {
+  display: flex;
+  gap: $spacing-sm;
+  text-align: center;
+
+  .mini {
+    .value {
+      font-size: 24rpx;
+      font-weight: 600;
+      color: $color-primary;
+    }
+
+    .label {
+      font-size: 18rpx;
+      color: $color-text-tertiary;
+      margin-top: 2rpx;
+    }
+  }
+}
+
+.menuList {
+  .menuItem {
+    display: flex;
+    align-items: center;
+    padding: $spacing-md 0;
+    border-bottom: 1rpx solid $color-divider;
+    transition: all $transition-fast;
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:active {
+      opacity: 0.7;
+    }
+  }
+}
+
+.menuIcon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: $radius-md;
+  @include flex-center;
+  margin-right: $spacing-sm;
+  font-size: 26rpx;
+
+  &.blue {
+    background: rgba(59, 130, 246, 0.1);
+  }
+
+  &.green {
+    background: rgba(16, 185, 129, 0.1);
+  }
+
+  &.orange {
+    background: rgba(249, 115, 22, 0.1);
+  }
+
+  &.purple {
+    background: rgba(139, 92, 246, 0.1);
+  }
+
+  &.red {
+    background: rgba(239, 68, 68, 0.1);
+  }
+
+  &.gray {
+    background: rgba(100, 116, 139, 0.1);
+  }
+}
+
+.menuText {
+  flex: 1;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+}
+
+.menuArrow {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.menuBadge {
+  display: inline-block;
+  padding: 4rpx 14rpx;
+  background: rgba(239, 68, 68, 0.1);
+  color: $color-danger;
+  border-radius: $radius-button;
+  font-size: 20rpx;
+  font-weight: 500;
+  margin-right: 8rpx;
+}

@@ -1,0 +1,47 @@
+@use '@/styles/variables.scss' as *;
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rpx 16rpx;
+  border-radius: $radius-sm;
+  font-size: $font-size-xs;
+  line-height: 1.4;
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  &.urgent {
+    color: $color-level-urgent;
+    background: $color-bg-tag-urgent;
+  }
+
+  &.important {
+    color: $color-level-important;
+    background: $color-bg-tag-important;
+  }
+
+  &.normal {
+    color: $color-level-normal;
+    background: $color-bg-tag-normal;
+  }
+
+  &.notice {
+    color: $color-level-notice;
+    background: rgba(100, 116, 139, 0.1);
+  }
+
+  &.source {
+    border-radius: $radius-sm;
+    font-size: 20rpx;
+    padding: 2rpx 12rpx;
+  }
+
+  &.topic {
+    border-radius: $radius-sm;
+    font-size: 22rpx;
+    padding: 4rpx 14rpx;
+    color: $color-primary;
+    background: rgba(30, 64, 175, 0.08);
+  }
+}

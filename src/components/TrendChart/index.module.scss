@@ -1,0 +1,128 @@
+@use '@/styles/variables.scss' as *;
+
+.chartCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.chartHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-lg;
+}
+
+.chartTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.chartSubtitle {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.chartArea {
+  width: 100%;
+  height: 240rpx;
+  position: relative;
+}
+
+.chartBars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 100%;
+  padding-bottom: 40rpx;
+  gap: 8rpx;
+}
+
+.barItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  position: relative;
+}
+
+.bar {
+  width: 70%;
+  background: linear-gradient(180deg, $color-primary-light 0%, rgba(59, 130, 246, 0.2) 100%);
+  border-radius: $radius-xs $radius-xs 0 0;
+  transition: height 0.5s ease;
+  position: relative;
+
+  &.hot {
+    background: linear-gradient(180deg, $color-danger 0%, rgba(239, 68, 68, 0.2) 100%);
+  }
+}
+
+.barLabel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 18rpx;
+  color: $color-text-tertiary;
+  transform: translateY(32rpx);
+}
+
+.barValue {
+  position: absolute;
+  top: -28rpx;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 18rpx;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+
+  &.hot {
+    color: $color-danger;
+  }
+}
+
+.summaryStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-sm;
+  margin-top: $spacing-lg;
+  padding-top: $spacing-md;
+  border-top: 1rpx solid $color-divider;
+}
+
+.statItem {
+  text-align: center;
+}
+
+.statValue {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+  line-height: 1.2;
+
+  &.danger {
+    color: $color-danger;
+  }
+
+  &.warning {
+    color: $color-warning;
+  }
+
+  &.success {
+    color: $color-success;
+  }
+}
+
+.statLabel {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+  margin-top: 4rpx;
+}

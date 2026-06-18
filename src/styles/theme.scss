@@ -1,0 +1,48 @@
+// ============================================
+// 政务舆情值班系统 - 主题配色变量
+// ============================================
+
+// 品牌主题色：政务深蓝 + 应急红渐变
+$color-primary: #1e40af;
+$color-primary-light: #3b82f6;
+$color-primary-dark: #1e3a8a;
+$color-danger: #dc2626;
+$color-danger-light: #ef4444;
+
+// 功能色 - 预警等级
+$color-level-urgent: #ef4444;   // 紧急-红
+$color-level-important: #f97316; // 重要-橙
+$color-level-normal: #3b82f6;    // 一般-蓝
+$color-level-notice: #64748b;    // 提示-灰
+
+// 语义色
+$color-success: #10b981;
+$color-warning: #f59e0b;
+$color-error: #ef4444;
+$color-info: #3b82f6;
+
+// 数据来源色
+$color-source-bbs: #8b5cf6;      // 本地论坛-紫
+$color-source-video: #ec4899;    // 短视频-粉
+$color-source-politics: #0ea5e9; // 问政平台-青
+$color-source-news: #14b8a6;     // 新闻评论-绿
+
+// 背景色
+$color-bg-page: #f8fafc;
+$color-bg-page-gradient: linear-gradient(180deg, #eff6ff 0%, #f8fafc 40%);
+$color-bg-card: #ffffff;
+$color-bg-hover: #f1f5f9;
+$color-bg-tag-urgent: rgba(239, 68, 68, 0.1);
+$color-bg-tag-important: rgba(249, 115, 22, 0.1);
+$color-bg-tag-normal: rgba(59, 130, 246, 0.1);
+
+// 文本色
+$color-text-primary: #0f172a;
+$color-text-secondary: #475569;
+$color-text-tertiary: #94a3b8;
+$color-text-disabled: #cbd5e1;
+$color-text-white: #ffffff;
+
+// 边框色
+$color-border: #e2e8f0;
+$color-divider: #f1f5f9;

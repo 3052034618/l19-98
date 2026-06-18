@@ -1,0 +1,100 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+  border-left: 6rpx solid $color-primary;
+
+  &.urgent {
+    border-left-color: $color-level-urgent;
+  }
+
+  &.important {
+    border-left-color: $color-level-important;
+  }
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+  gap: $spacing-sm;
+}
+
+.titleWrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  line-height: $line-height-tight;
+  @include text-ellipsis-multi(2);
+}
+
+.badges {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  margin-top: $spacing-sm;
+  flex-wrap: wrap;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-sm 0;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.metaLabel {
+  color: $color-text-tertiary;
+  flex-shrink: 0;
+  width: 140rpx;
+}
+
+.metaContent {
+  flex: 1;
+  color: $color-text-secondary;
+  @include text-ellipsis;
+}
+
+.forwardTargets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+  margin-top: $spacing-sm;
+  padding-top: $spacing-sm;
+  border-top: 1rpx solid $color-divider;
+}
+
+.targetTag {
+  padding: 6rpx 16rpx;
+  background: rgba(30, 64, 175, 0.06);
+  color: $color-primary;
+  border-radius: $radius-sm;
+  font-size: 22rpx;
+}
+
+.timeInfo {
+  font-size: 22rpx;
+  color: $color-text-tertiary;
+  margin-top: $spacing-sm;
+  padding-top: $spacing-sm;
+  border-top: 1rpx solid $color-divider;
+}
